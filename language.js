@@ -44,7 +44,8 @@
   };
   function apply() {
     language = preference === 'auto' ? deviceLanguage() : preference;
-    document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en';
+    const contentLang = document.documentElement.getAttribute('data-content-lang');
+    document.documentElement.lang = contentLang || (language === 'pt' ? 'pt-BR' : 'en');
     document.title = t(originalTitle);
     texts.forEach(function (item) {
       const leading = item.original.match(/^\s*/)[0];
