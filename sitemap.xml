@@ -1,2 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://carolinew.net/</loc></url><url><loc>https://carolinew.net/privacy.html</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://carolinew.net/</loc></url>
+  <url><loc>https://carolinew.net/privacy.html</loc></url>
+  <url><loc>https://carolinew.net/servicos/</loc></url>
+  <url><loc>https://carolinew.net/servicos/logo-profissional/</loc></url>
+  <url><loc>https://carolinew.net/servicos/identidade-visual/</loc></url>
+  <url><loc>https://carolinew.net/servicos/kit-instagram/</loc></url>
+  <url><loc>https://carolinew.net/servicos/landing-page/</loc></url>
+  <url><loc>https://carolinew.net/servicos/automacao-whatsapp/</loc></url>
+</urlset>
