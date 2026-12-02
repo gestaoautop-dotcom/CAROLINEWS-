@@ -2,6 +2,17 @@
 (function (root) {
   const pairs = [
     /* Portfolio solutions (2026-12-02) */
+    ["Estratégia", "Strategy"],
+    ["PROJETO AUTORAL", "INDEPENDENT PROJECT"],
+    ["Desenvolvimento web · UX/UI · Imobiliário", "Web Development · UX/UI · Real Estate"],
+    ["Site imobiliário", "Real Estate Website"],
+    ["Um site imobiliário moderno, com busca de imóveis, design visual elegante e navegação intuitiva.", "A modern real estate website featuring property discovery, elegant visual design and intuitive navigation."],
+    ["Ver site no ar ↗", "Explore live website ↗"],
+    ["Site da área da saúde · UX/UI · Desenvolvimento web", "Healthcare Website · UX/UI · Web Development"],
+    ["Site médico", "Medical Website"],
+    ["Um site de oftalmologia centrado no paciente, com design limpo e premium e informações claras sobre os serviços.", "A patient-centered ophthalmology website with a clean, premium design and clear service information."],
+    ["Dados públicos · Guia de empresas · Sistema", "Public Data · Business Directory · Software"],
+    ["Um guia da cidade que organiza informações públicas de empresas para ajudar as pessoas a explorar Irvine, na Califórnia.", "A city-focused directory organizing public business information to help people explore Irvine, California."],
     ["Identidades visuais, sites, sistemas, automação e conteúdo. Às vezes um deles. Muitas vezes todos, trabalhando juntos.", "Brand identities, websites, software, automation and content. Sometimes one of them. Often all of them, working together."],
     ["Automação e IA", "Automation & AI"],
     ["Conteúdo", "Content"],
