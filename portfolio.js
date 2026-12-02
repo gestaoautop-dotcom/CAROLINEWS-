@@ -25,3 +25,12 @@
   document.addEventListener('cws:languagechange', updateStatus);
   updateStatus();
 })();
+/* "Explore work" links in Services open the portfolio already filtered. */
+(function () {
+  document.querySelectorAll('[data-work-open]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      const button = document.querySelector('#portfolio [data-work-filter="' + link.dataset.workOpen + '"]');
+      if (button) button.click();
+    });
+  });
+})();
