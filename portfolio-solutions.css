@@ -44,3 +44,6 @@ a.work-board{text-decoration:none}
 #portfolio .work-links .portfolio-project-link{margin:0}
 .work-site-link{font-size:12px;color:#aeb8c7;text-decoration:none}.work-site-link:hover{color:#fff}
 @media(max-width:767px){.work-photo{aspect-ratio:16/10!important}}
+/* Show full homepage captures, no cropping */
+.work-photo{aspect-ratio:auto!important;display:block!important}
+.work-photo img{height:auto}

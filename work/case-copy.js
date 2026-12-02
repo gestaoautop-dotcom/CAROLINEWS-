@@ -101,6 +101,18 @@ window.CWSCopy=(window.CWSCopy||[]).concat([
 "Project images"
 ],
 [
+"Identidade visual, peça por peça",
+"Brand identity, piece by piece"
+],
+[
+"Azul-marinho",
+"Navy"
+],
+[
+"Dourado",
+"Gold"
+],
+[
 "ASI Capital | Estudo de caso por Caroline W. S.",
 "ASI Capital | Case study by Caroline W. S."
 ],
@@ -131,6 +143,62 @@ window.CWSCopy=(window.CWSCopy||[]).concat([
 [
 "Página inicial do site da ASI Capital",
 "ASI Capital website homepage"
+],
+[
+"Símbolo e logotipo",
+"Symbol and logotype"
+],
+[
+"Um labirinto desenhado dentro de um losango: a complexidade organizada em um caminho legível, que é o que a empresa faz com cada operação de crédito. O logotipo serifado traz a solidez esperada no mercado financeiro, em versões positiva e negativa para fundos claros e azul-marinho.",
+"A labyrinth drawn inside a diamond: complexity organized into one legible path, which is what the firm does with each credit operation. The serif logotype brings the solidity expected in finance, in positive and negative versions for light and navy backgrounds."
+],
+[
+"Selo dourado",
+"Gold seal"
+],
+[
+"Emblema circular com o nome e a assinatura Capital Financeiro Especializado ao redor do símbolo, reservado às aplicações mais formais da marca.",
+"A circular emblem with the name and the tagline Capital Financeiro Especializado around the symbol, reserved for the more formal applications of the brand."
+],
+[
+"Paleta de cores",
+"Colour palette"
+],
+[
+"Azul-marinho profundo para confiança e solidez, dourado para valor e distinção. As duas cores sustentam todo o sistema, do site aos impressos.",
+"Deep navy for trust and solidity, gold for value and distinction. The two colours carry the whole system, from the website to printed material."
+],
+[
+"Padrões da marca",
+"Brand patterns"
+],
+[
+"O símbolo repetido como textura contínua, em azul-marinho e dourado, para fundos, envelopes e capas. A marca continua reconhecível mesmo onde o logotipo não aparece.",
+"The symbol repeated as a continuous texture, in navy and in gold, for backgrounds, envelopes and covers. The brand stays recognizable even where the logo does not appear."
+],
+[
+"Papelaria",
+"Stationery"
+],
+[
+"Papel timbrado, pasta, envelope e cartões de visita. O padrão aparece com moderação, para os documentos continuarem limpos e formais.",
+"Letterhead, folder, envelope and business cards. The pattern is used sparingly, so the documents stay clean and formal."
+],
+[
+"Aplicações",
+"Applications"
+],
+[
+"Mockups que testam a identidade em situações reais: relatórios e pastas na mesa de reunião e a sinalização na fachada de um prédio.",
+"Mockups that test the identity in real situations: reports and folders on the meeting table, and signage on a building facade."
+],
+[
+"Guia de marca e comunicação",
+"Brand and communication guide"
+],
+[
+"Tudo fica documentado em um guia publicado online, para a equipe e os fornecedores aplicarem a identidade sempre da mesma forma.",
+"Everything is documented in a guide published online, so the team and suppliers apply the identity the same way every time."
 ],
 [
 "Crédito empresarial é complexo, e a empresa não vende crédito: ela entende cada operação, estrutura e leva às instituições certas. Esse tipo de valor fica invisível se a marca e o site não o tornarem evidente.",
@@ -201,22 +269,6 @@ window.CWSCopy=(window.CWSCopy||[]).concat([
 "A private management area with accounts, members and a document vault."
 ],
 [
-"Selo dourado da ASI Capital sobre azul-marinho",
-"ASI Capital gold seal on navy"
-],
-[
-"Papelaria da ASI Capital: pasta, papel timbrado, envelope e cartões de visita",
-"ASI Capital stationery: folder, letterhead, envelope and business cards"
-],
-[
-"Padrão labirinto da marca ASI Capital",
-"ASI Capital labyrinth brand pattern"
-],
-[
-"Fotografia usada no site da ASI Capital",
-"Photograph used on the ASI Capital website"
-],
-[
 "Autoperfect Canoas | Estudo de caso por Caroline W. S.",
 "Autoperfect Canoas | Case study by Caroline W. S."
 ],
@@ -245,8 +297,8 @@ window.CWSCopy=(window.CWSCopy||[]).concat([
 "Website live · System in development"
 ],
 [
-"Imagem principal do site da Autoperfect",
-"Autoperfect website hero image"
+"Página inicial do site da Autoperfect",
+"Autoperfect website homepage"
 ],
 [
 "Conectar os serviços apresentados, o pedido do cliente e a forma como o negócio realmente funciona, sem a equipe dividida entre caderno, planilha e mensagens.",
@@ -507,58 +559,6 @@ window.CWSCopy=(window.CWSCopy||[]).concat([
 [
 "MORA é uma marca fictícia. Imóveis, valores e números da demonstração são ilustrativos, e as imagens foram geradas com IA. Gestão, distribuição de contatos e agenda são possibilidades de escopo, não funcionalidades implementadas.",
 "MORA is a fictional brand. Properties, prices and figures in the demo are illustrative, and the images were generated with AI. Management, lead distribution and scheduling are possible scope, not implemented features."
-],
-[
-"@cws_work | Conteúdo editorial por Caroline W. S.",
-"@cws_work | Editorial content by Caroline W. S."
-],
-[
-"Conteúdo editorial · Redação e direção de arte",
-"Editorial content · Writing and art direction"
-],
-[
-"Minha linha editorial sobre criatividade, tecnologia e negócios: carrosséis e ensaios escritos, desenhados e dirigidos do zero.",
-"My own editorial line on creativity, technology and business: carousels and essays written, designed and art-directed from scratch."
-],
-[
-"CWS, minha própria marca",
-"CWS, my own brand"
-],
-[
-"Estratégia de conteúdo · Redação · Design",
-"Content strategy · Writing · Design"
-],
-[
-"Em produção",
-"In production"
-],
-[
-"Mostrar como eu penso, e não só o que eu vendo. Um perfil interessante o bastante para ser acompanhado mesmo sem uma necessidade imediata de contratar.",
-"Show how I think, not only what I sell. A profile interesting enough to follow even without an immediate need to hire."
-],
-[
-"Abordagem",
-"Approach"
-],
-[
-"Ideias reais, tipografia editorial e espaço negativo. Nada de templates genéricos.",
-"Real ideas, editorial typography and negative space. No generic templates."
-],
-[
-"O que inclui",
-"What it includes"
-],
-[
-"Pilares de conteúdo e calendário editorial.",
-"Content pillars and an editorial calendar."
-],
-[
-"Redação, design e direção de arte de carrosséis.",
-"Carousel writing, design and art direction."
-],
-[
-"Direção de imagem e um feed coerente.",
-"Image direction and a consistent feed."
 ],
 [
 "Seguir no Instagram ↗",
