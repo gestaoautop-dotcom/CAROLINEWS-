@@ -44,6 +44,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="portfolio.css">
   <link rel="stylesheet" href="portfolio-solutions.css">
+  <link rel="stylesheet" href="work/motion/autoperfect-motion.css">
   <link rel="stylesheet" href="services-home.css">
   <link rel="stylesheet" href="portfolio-queue.css">
   <link rel="stylesheet" href="language.css">
@@ -311,7 +312,12 @@
         </article>
 
         <article class="work-card work-feature" data-work-tags="sites sistemas">
-          <a class="work-cover work-photo" href="/work/autoperfect.html" aria-label="Autoperfect Canoas case study"><img src="portfolio-cases/autoperfect-site.webp" width="1548" height="628" alt="Autoperfect website homepage" loading="lazy" decoding="async"></a>
+          <a class="work-cover ap-motion" href="/work/autoperfect.html" aria-label="Autoperfect Canoas case study" data-ap-motion>
+            <div class="ap-scene"><img class="ap-bg" src="work/motion/autoperfect-bg.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"><span class="ap-gleam" aria-hidden="true"></span><img class="ap-shell" src="work/motion/autoperfect-shell.webp" width="852" height="455" alt="" loading="lazy" decoding="async"><canvas class="ap-dust" aria-hidden="true"></canvas></div>
+            <span class="ap-vignette" aria-hidden="true"></span>
+            <span class="ap-label" aria-hidden="true" data-language-ignore>AUTOPERFECT CANOAS</span>
+            <span class="ap-copy" aria-hidden="true"><small>From dirt to shine, in one move.</small><strong data-language-ignore>Apaixone-se<br>pelo seu carro<br><em>de novo.</em></strong></span>
+          </a>
           <div class="work-card-body">
             <p class="work-category">Website · Operations software · Automation</p>
             <h3>Autoperfect Canoas</h3>
@@ -385,6 +391,7 @@
   <script src="script.js?v=20261030-designer-developer-2"></script>
   <script src="portfolio.js?v=20261202"></script>
   <script src="portfolio-queue.js"></script>
+  <script src="work/motion/autoperfect-motion.js" defer></script>
   <!-- Temporarily disabled with the claw section: <script src="solutions-claw.js"></script> -->
 <style>
 .cws-page-nav{position:fixed;right:22px;bottom:22px;z-index:99999;display:flex;flex-direction:column;gap:10px}

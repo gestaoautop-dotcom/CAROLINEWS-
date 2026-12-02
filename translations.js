@@ -2,6 +2,7 @@
 (function (root) {
   const pairs = [
     /* Portfolio solutions (2026-12-02) */
+    ["Da sujeira ao brilho, em um gesto.", "From dirt to shine, in one move."],
     ["Identidades visuais, sites, sistemas, automação e conteúdo. Cada projeto tem sua própria página, contando o que foi feito e onde ver no ar.", "Brand identities, websites, software, automation and content. Each project has its own page, telling what was done and where to see it live."],
     ["Sistemas e automação", "Software & automation"],
     ["5 projetos exibidos.", "5 projects shown."],
