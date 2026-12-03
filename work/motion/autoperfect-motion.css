@@ -1,0 +1,16 @@
+/* Autoperfect cover: a hand lifts the dirt "shell" off the car. Pure CSS/JS, ~90 KB of images. */
+.ap-motion{padding:0!important;display:block!important;aspect-ratio:auto!important;position:relative;overflow:hidden;background:#050607;isolation:isolate;text-decoration:none;color:#fff}
+.ap-scene{position:relative;width:100%;aspect-ratio:1672/941;will-change:transform}
+.ap-scene img{position:absolute;display:block;max-width:none;user-select:none;pointer-events:none}
+.ap-bg{inset:0;width:100%;height:100%;object-fit:cover}
+.ap-shell{left:49.043%;top:0;width:50.957%;height:48.353%;transform-origin:49.47% 63.08%;will-change:transform,opacity,filter;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55));-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 6%,#000 24%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 6%,#000 24%)}
+.ap-gleam{position:absolute;left:49.043%;top:45.696%;width:50.957%;height:54.304%;-webkit-mask:url(/work/motion/autoperfect-cleanmask.webp) center/100% 100% no-repeat;mask:url(/work/motion/autoperfect-cleanmask.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 0 40%,rgba(255,255,255,.28) 49%,rgba(255,235,235,.08) 51%,transparent 60% 100%);background-size:300% 100%;background-position:120% 0;mix-blend-mode:screen;opacity:0;pointer-events:none}
+.ap-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ap-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 60%,transparent 35%,rgba(0,0,0,.55) 100%),linear-gradient(90deg,rgba(5,6,7,.85) 0,rgba(5,6,7,.2) 38%,transparent 55%);pointer-events:none}
+.ap-copy{position:absolute;left:5%;bottom:11%;z-index:3;max-width:40%}
+.ap-copy small{display:block;font-size:clamp(8px,.8vw,11px);letter-spacing:.2em;color:#ff3b3b;margin-bottom:10px}
+.ap-copy strong{display:block;font-family:Arial Black,Arial,Helvetica,sans-serif;font-size:clamp(20px,3.4vw,48px);line-height:.98;letter-spacing:-.035em;font-weight:900}
+.ap-copy strong em{font-style:normal;color:#ff2d2d}
+.ap-label{position:absolute;left:5%;top:7%;z-index:3;font-size:clamp(8px,.75vw,10px);letter-spacing:.18em;opacity:.75}
+.ap-motion:focus-visible{outline:3px solid #8bd9bd;outline-offset:3px}
+@media(max-width:600px){.ap-copy{max-width:52%;bottom:8%}.ap-copy small{margin-bottom:6px}}
