@@ -4,8 +4,10 @@
   if (!el) return;
 
   function words() {
-    return window.CWSLanguage && window.CWSLanguage.current === 'pt'
-      ? ['desenvolvedora.', 'designer.', 'criadora.', 'criativa.', 'uma artista.'] : ['a developer.', 'a designer.', 'a creator.', 'creative.', 'an artist.'];
+    const lang = window.CWSLanguage && window.CWSLanguage.current;
+    if (lang === 'pt') return ['desenvolvedora.', 'designer.', 'criadora.', 'criativa.', 'uma artista.'];
+    if (lang === 'es') return ['desarrolladora.', 'diseñadora.', 'creadora.', 'creativa.', 'una artista.'];
+    return ['a developer.', 'a designer.', 'a creator.', 'creative.', 'an artist.'];
   }
   const typeSpeed = 65;     // ms por letra digitada
   const deleteSpeed = 35;    // ms por letra apagada

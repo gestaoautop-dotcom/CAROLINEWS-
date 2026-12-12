@@ -6,3 +6,11 @@
 @media(min-width:992px){.language-control{margin-left:12px}.language-control select{max-width:145px;font-size:11px}.custom-nav .navbar-nav .nav-link{margin-left:1px;margin-right:1px;padding-left:8px;padding-right:8px}}
 @media(max-width:991.98px){.language-control{order:1;margin-left:auto;margin-right:14px}.custom-nav .navbar-toggler{order:2}.custom-nav .navbar-collapse{order:3;flex-basis:100%}.language-control select{max-width:155px}}
 @media(max-width:380px){.language-control{margin-right:8px}.language-control select{font-size:11px;max-width:142px}}
+.language-control{gap:6px}
+.language-control select{width:auto}
+.language-control .currency-select{max-width:none}
+@media(max-width:991.98px){.language-control{margin-right:8px}.language-control select{max-width:none;padding-left:8px;padding-right:22px;font-size:11px}}
+@media(max-width:991.98px){.language-control #site-language{width:62px}.language-control .currency-select{width:88px}}
+@media(max-width:340px){.language-control{margin-right:4px;gap:4px}.language-control #site-language{width:58px}.language-control .currency-select{width:80px}.language-control select{padding-left:6px;padding-right:18px}}
+@media(max-width:991.98px){.language-control select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%23fff'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;padding:8px 20px 8px 9px}.language-control #site-language{width:52px}.language-control .currency-select{width:84px}}
+@media(max-width:340px){.language-control #site-language{width:50px}.language-control .currency-select{width:80px}}

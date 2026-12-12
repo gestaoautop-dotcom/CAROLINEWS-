@@ -1,6 +1,22 @@
 /* Reviewed English and Portuguese copy, shared by both pages and interactive UI. */
 (function (root) {
   const pairs = [
+    /* Local pricing (2026-12-12) */
+    ["Processo:", "Process:"],
+    ["Descoberta → Direção → Design → Refinamento → Entrega.", "Discovery → Direction → Design → Refinement → Handover."],
+    ["Entregas:", "Deliverables:"],
+    ["Arquivos da identidade, materiais da marca e manual.", "Identity files, brand assets and guidelines."],
+    ["Prazo:", "Timeline:"],
+    ["Estimado depois da análise do escopo.", "Estimated after a scope review."],
+    ["Descoberta → UX/UI → Desenvolvimento → Testes → Lançamento.", "Discovery → UX/UI → Development → Testing → Launch."],
+    ["Site responsivo, SEO essencial e entrega no lançamento.", "Responsive website, SEO essentials and launch handover."],
+    ["Requisitos → Arquitetura → Design → Desenvolvimento → Testes → Entrega.", "Requirements → Architecture → Design → Development → Testing → Handover."],
+    ["Módulos de software combinados, documentação e entrega dos acessos.", "Agreed software modules, documentation and access handover."],
+    ["Definido depois da avaliação técnica.", "Defined after technical assessment."],
+    ["Vamos conversar.", "Let’s talk."],
+    ["Valores iniciais para um escopo típico, mostrados na sua moeda local. Todo projeto recebe uma proposta por escrito depois da análise do escopo. Hospedagem, domínios e assinaturas de terceiros são orçados à parte.", "Starting prices for a typical scope, shown in your local currency. Every project gets a written proposal after a scope review. Hosting, domains and third-party subscriptions are quoted separately."],
+    ["Moeda", "Currency"],
+    ["Moeda local", "Local currency"],
     /* Portfolio solutions (2026-12-02) */
     ["Da sujeira ao brilho, em um gesto.", "From dirt to shine, in one move."],
     ["Identidades visuais, sites, sistemas, automação e conteúdo. Cada projeto tem sua própria página, contando o que foi feito e onde ver no ar.", "Brand identities, websites, software, automation and content. Each project has its own page, telling what was done and where to see it live."],
