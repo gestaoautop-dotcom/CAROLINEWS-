@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1014">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Controle TV</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23181b22'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffb454'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0e1014;--body:#191c23;--key:#292d37;--down:#414754;--ink:#eff0f3;--soft:#a5abb9;--hot:#ffb454;
+ --u:max(.84px,min(calc((100vw - 28px)/340),calc((100dvh - 96px)/772),1.25px))}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark;background:var(--bg)}
+body{font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);min-height:100dvh;display:flex;flex-direction:column;align-items:center;
+ padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+svg{width:1.45em;height:1.45em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;pointer-events:none}
+svg .f{fill:currentColor;stroke:none}
+#tv{width:calc(340*var(--u));min-height:52px;text-align:left;padding:4px 14px;margin-bottom:8px;border-radius:14px}
+#tv b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tv span{display:block;font-size:14px;color:var(--soft)}
+#tv.ask span{color:var(--hot)}
+main{width:calc(340*var(--u));padding:calc(20*var(--u)) calc(22*var(--u));background:var(--body);border-radius:calc(56*var(--u));font-size:calc(17*var(--u));display:grid;gap:calc(11*var(--u))}
+.r{display:grid;gap:calc(9*var(--u));grid-template-columns:repeat(3,1fr);align-items:center}
+.r.four{grid-template-columns:repeat(4,1fr)}
+.k{background:var(--key);height:calc(44*var(--u));border-radius:calc(22*var(--u));display:grid;place-items:center;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap}
+.k.down,.half.down,.arrow.down{background:var(--down)}
+.k.sm{font-size:calc(13*var(--u));padding:0 calc(6*var(--u));letter-spacing:-.01em}
+.num{font-size:calc(21*var(--u));font-weight:500}
+.nums{display:grid;gap:calc(6*var(--u))}
+.round{justify-self:center;width:calc(52*var(--u));height:calc(52*var(--u));border-radius:50%}
+.power{color:#ff6b64}
+.mid{height:calc(134*var(--u));align-items:stretch}
+.rock{background:var(--key);border-radius:calc(28*var(--u));overflow:hidden;display:grid;grid-template-rows:1fr auto 1fr;text-align:center}
+.rock small{font-size:calc(14*var(--u));color:var(--soft);font-variant-numeric:tabular-nums}
+.half{display:grid;place-items:center;font-size:calc(19*var(--u))}
+.mid>div:nth-child(2){display:grid;gap:calc(9*var(--u))}
+.mid .k{height:auto}
+.on{color:var(--hot)}
+.nav{position:relative;height:calc(230*var(--u))}
+.nav>.k{position:absolute;width:calc(64*var(--u))}
+.tl{left:0;top:0}.tr{right:0;top:0}.bl{left:0;bottom:0}.br{right:0;bottom:0}
+.ring{position:absolute;inset:0;margin:auto;width:calc(214*var(--u));height:calc(214*var(--u));border-radius:50%;background:var(--key)}
+.arrow{position:absolute;width:calc(62*var(--u));height:calc(62*var(--u));border-radius:50%;display:grid;place-items:center;font-size:calc(21*var(--u))}
+.up{top:0;left:calc(50% - 31*var(--u))}.dn{bottom:0;left:calc(50% - 31*var(--u))}.lf{left:0;top:calc(50% - 31*var(--u))}.rt{right:0;top:calc(50% - 31*var(--u))}
+.ok{position:absolute;inset:0;margin:auto;width:calc(84*var(--u));height:calc(84*var(--u));border-radius:50%;background:var(--body);font-weight:700;touch-action:none}
+.ok.down{background:#0e1014;color:var(--hot)}
+.color{height:calc(40*var(--u));display:grid;place-items:center;border-radius:20px}
+.color i{width:100%;height:calc(20*var(--u));border-radius:20px;background:var(--c)}
+.color.down i{filter:brightness(1.35)}
+dialog{margin:auto auto 0;width:min(100%,480px);max-width:none;max-height:86dvh;overflow:auto;border:0;border-radius:24px 24px 0 0;background:#1d212a;color:var(--ink);padding:20px 20px max(20px,env(safe-area-inset-bottom))}
+@media(min-width:600px){dialog{margin:auto;border-radius:24px}}
+dialog::backdrop{background:#000a}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+h2{font-size:20px}
+.x{min-width:44px;min-height:44px;color:var(--hot);font-weight:600}
+.item{display:flex;width:100%;justify-content:space-between;gap:12px;align-items:center;text-align:left;min-height:50px;padding:8px 14px;background:var(--key);border-radius:14px;margin-top:8px}
+.item small{color:var(--soft)}
+.item:active{background:var(--down)}
+.main{background:var(--hot);color:#20160a;font-weight:700;justify-content:center;text-decoration:none}
+.main:active{background:#ffc67e}
+input{font:inherit;width:100%;min-height:50px;padding:0 14px;border-radius:14px;border:1px solid #596070;background:#12151b;color:var(--ink);margin-top:8px}
+p,li{color:#cfd3dc}p{margin-top:10px}ol{padding-left:22px;margin-top:10px}li{margin-top:8px}
+label{display:block;margin-top:18px;font-weight:600}
+code{background:#12151b;padding:2px 6px;border-radius:6px;color:var(--ink)}
+dialog a:not(.item){color:var(--hot)}
+#pad{height:min(46dvh,340px);display:grid;grid-template-columns:1fr 60px;gap:10px}
+#pad div{background:var(--key);border-radius:22px;display:grid;place-items:center;touch-action:none;color:var(--soft);text-align:center;padding:12px;-webkit-user-select:none;user-select:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<button id="tv"><b id="name"></b><span id="status" role="status"></span></button>
+
+<main id="remote">
+  <div class="r">
+    <button class="k round power" data-do="power" data-l="power"><svg viewBox="0 0 24 24"><path d="M12 3v8M6.8 6.8a7.5 7.5 0 1 0 10.4 0"/></svg></button>
+    <span></span>
+    <button class="k round" data-open="touch" data-l="touch"><svg viewBox="0 0 24 24"><path d="M5 4l6 15 2.2-6L19 11z"/></svg></button>
+  </div>
+  <div class="nums" id="nums"></div>
+  <div class="r mid">
+    <div class="rock">
+      <button class="half" data-k="VOLUMEUP" data-rep data-l="volUp"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <small id="vol">VOL</small>
+      <button class="half" data-k="VOLUMEDOWN" data-rep data-l="volDown"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    </div>
+    <div>
+      <button class="k" id="mute" data-do="mute" data-l="mute"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+      <button class="k" data-open="voice" data-l="voice"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
+    </div>
+    <div class="rock">
+      <button class="half" data-k="CHANNELUP" data-rep data-l="chUp"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+      <small data-t="ch"></small>
+      <button class="half" data-k="CHANNELDOWN" data-rep data-l="chDown"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+    </div>
+  </div>
+  <div class="nav">
+    <div class="ring">
+      <button class="arrow up" data-k="UP" data-rep data-l="up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+      <button class="arrow lf" data-k="LEFT" data-rep data-l="left"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="arrow rt" data-k="RIGHT" data-rep data-l="right"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="arrow dn" data-k="DOWN" data-rep data-l="down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button class="ok" id="ok">OK</button>
+    </div>
+    <button class="k tl" data-k="HOME" data-l="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6.500 9.500V20h11V9.500"/></svg></button>
+    <button class="k tr" data-k="MENU" data-l="menu"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button>
+    <button class="k sm bl" data-k="BACK" data-hold="EXIT" data-t="back"></button>
+    <button class="k sm br" data-k="GUIDE" data-t="guide"></button>
+  </div>
+  <div class="r">
+    <button class="k sm" data-fav="0"></button>
+    <button class="k" data-open="inputs" data-l="inputs"><svg viewBox="0 0 24 24"><path d="M3 12h11M10 8l4 4-4 4M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9"/></svg></button>
+    <button class="k sm" data-fav="1"></button>
+  </div>
+  <div class="r four">
+    <button class="color" data-k="RED" data-l="red" style="--c:#d3423f"><i></i></button>
+    <button class="color" data-k="GREEN" data-l="green" style="--c:#35a566"><i></i></button>
+    <button class="color" data-k="YELLOW" data-l="yellow" style="--c:#e8b93c"><i></i></button>
+    <button class="color" data-k="BLUE" data-l="blue" style="--c:#3f7fd0"><i></i></button>
+  </div>
+  <div class="r">
+    <button class="k" data-k="PLAY" data-l="play"><svg viewBox="0 0 24 24"><path class="f" d="M8 5v14l11-7z"/></svg></button>
+    <button class="k" data-k="PAUSE" data-l="pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="3"/></svg></button>
+    <button class="k sm" data-k="LIVE_ZOOM" data-hold="MAGNIFIER_ZOOM" data-t="zoom"></button>
+  </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="title"><div class="head"><h2 id="title"></h2><button class="x" id="close"></button></div><div id="content"></div></dialog>
+
+<script>
+(() => {
+const T = {
+pt:{app:'Controle TV',demo:'Demonstração. Toque aqui para usar na sua TV.',idle:'Desconectado. Toque para conectar.',connecting:'Conectando…',pairing:'Aceite o pedido na tela da TV',waking:'Ligando a TV…',connected:'Conectado',standby:'TV desligada',noBridge:'A ponte parou. Veja se o computador está ligado.',choose:'Toque aqui para escolher a TV',
+ unreachable:'A TV não respondeu. Ela precisa estar ligada e na mesma rede.',pairingErr:'A TV não autorizou. Toque para tentar de novo.',key:'A TV recusou. Toque aqui e pareie de novo.',wake:'A TV não ligou. Use o controle físico desta vez.',
+ power:'Ligar ou desligar',touch:'Toque',voice:'Voz e texto',volUp:'Aumentar volume',volDown:'Diminuir volume',mute:'Silenciar',chUp:'Próximo canal',chDown:'Canal anterior',ch:'CANAL',up:'Cima',down:'Baixo',left:'Esquerda',right:'Direita',home:'Início',menu:'Configurações',back:'VOLTAR',guide:'GUIA',list:'LISTA',screen:'Controle na tela da TV',inputs:'Entradas',zoom:'ZOOM',red:'Vermelho',green:'Verde',yellow:'Amarelo',blue:'Azul',play:'Reproduzir',pause:'Pausar',
+ done:'Fechar',move:'Arraste para mover o cursor. Toque para clicar.',scroll:'Rolar',ph:'Texto para a TV',voiceHelp:'Abra um campo de busca na TV. Para falar, use o microfone do teclado do celular.',send:'Enviar para a TV',del:'Apagar uma letra',enter:'Confirmar',empty:'Conecte a TV para ver esta lista.',pickApp:'Escolher aplicativo do botão',
+ tvs:'Sua TV',search:'Procurar TVs',searching:'Procurando…',none:'Nenhuma TV encontrada. Veja se ela está ligada e na mesma rede.',ip:'Ou digite o IP da TV',use:'Conectar',again:'Tentar de novo',repair:'Parear de novo',
+ setup:'Usar na sua TV',why:'O Safari não deixa um site falar direto com a TV. Um computador na mesma rede faz a ponte.',s1:'No computador, instale o <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a>.',s2:'Baixe a <a href="/controle/ponte.mjs" download>ponte (ponte.mjs)</a>.',s3:'No Terminal, na pasta do arquivo, rode <code>node ponte.mjs</code>.',s4:'Digite aqui o endereço que aparecer:',go:'Abrir controle',tip:'O controle abre no endereço do computador. Para ter um ícone, use Compartilhar e Adicionar à Tela de Início.',bad:'Use o endereço mostrado pela ponte, como 192.168.0.10:8090.'},
+en:{app:'TV Remote',demo:'Demo. Tap here to use it with your TV.',idle:'Disconnected. Tap to connect.',connecting:'Connecting…',pairing:'Accept the request on the TV screen',waking:'Turning on the TV…',connected:'Connected',standby:'TV is off',noBridge:'The bridge stopped. Check that the computer is on.',choose:'Tap here to choose the TV',
+ unreachable:"The TV didn't respond. It must be on and on the same network.",pairingErr:"The TV didn't authorize it. Tap to try again.",key:'The TV refused. Tap here and pair again.',wake:"The TV didn't turn on. Use the physical remote this time.",
+ power:'Power',touch:'Touch',voice:'Voice and text',volUp:'Volume up',volDown:'Volume down',mute:'Mute',chUp:'Channel up',chDown:'Channel down',ch:'CH',up:'Up',down:'Down',left:'Left',right:'Right',home:'Home',menu:'Settings',back:'BACK',guide:'GUIDE',list:'LIST',screen:'On-screen remote',inputs:'Inputs',zoom:'ZOOM',red:'Red',green:'Green',yellow:'Yellow',blue:'Blue',play:'Play',pause:'Pause',
+ done:'Close',move:'Drag to move the cursor. Tap to click.',scroll:'Scroll',ph:'Text for the TV',voiceHelp:"Open a search field on the TV. To speak, use the microphone on your phone's keyboard.",send:'Send to the TV',del:'Delete a letter',enter:'Enter',empty:'Connect the TV to see this list.',pickApp:'Choose an app for this button',
+ tvs:'Your TV',search:'Search for TVs',searching:'Searching…',none:"No TV found. Check that it's on and on the same network.",ip:"Or enter the TV's IP",use:'Connect',again:'Try again',repair:'Pair again',
+ setup:'Use it with your TV',why:"Safari doesn't let a website talk directly to the TV. A computer on the same network acts as the bridge.",s1:'On the computer, install <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a>.',s2:'Download the <a href="/controle/ponte.mjs" download>bridge (ponte.mjs)</a>.',s3:"In the Terminal, in the file's folder, run <code>node ponte.mjs</code>.",s4:'Enter the address it shows:',go:'Open remote',tip:"The remote opens at the computer's address. For an icon, use Share, then Add to Home Screen.",bad:'Use the address shown by the bridge, such as 192.168.0.10:8090.'},
+es:{app:'Control TV',demo:'Demostración. Toca aquí para usarlo con tu TV.',idle:'Desconectado. Toca para conectar.',connecting:'Conectando…',pairing:'Acepta la solicitud en la pantalla de la TV',waking:'Encendiendo la TV…',connected:'Conectado',standby:'TV apagada',noBridge:'El puente se detuvo. Comprueba que la computadora esté encendida.',choose:'Toca aquí para elegir la TV',
+ unreachable:'La TV no respondió. Debe estar encendida y en la misma red.',pairingErr:'La TV no lo autorizó. Toca para intentarlo de nuevo.',key:'La TV rechazó la conexión. Toca aquí y vincula de nuevo.',wake:'La TV no se encendió. Usa el control físico esta vez.',
+ power:'Encender o apagar',touch:'Táctil',voice:'Voz y texto',volUp:'Subir volumen',volDown:'Bajar volumen',mute:'Silenciar',chUp:'Canal siguiente',chDown:'Canal anterior',ch:'CANAL',up:'Arriba',down:'Abajo',left:'Izquierda',right:'Derecha',home:'Inicio',menu:'Ajustes',back:'VOLVER',guide:'GUÍA',list:'LISTA',screen:'Control en pantalla',inputs:'Entradas',zoom:'ZOOM',red:'Rojo',green:'Verde',yellow:'Amarillo',blue:'Azul',play:'Reproducir',pause:'Pausar',
+ done:'Cerrar',move:'Arrastra para mover el cursor. Toca para hacer clic.',scroll:'Desplazar',ph:'Texto para la TV',voiceHelp:'Abre un campo de búsqueda en la TV. Para hablar, usa el micrófono del teclado del celular.',send:'Enviar a la TV',del:'Borrar una letra',enter:'Confirmar',empty:'Conecta la TV para ver esta lista.',pickApp:'Elegir aplicación del botón',
+ tvs:'Tu TV',search:'Buscar TVs',searching:'Buscando…',none:'No se encontró ninguna TV. Comprueba que esté encendida y en la misma red.',ip:'O escribe la IP de la TV',use:'Conectar',again:'Intentar de nuevo',repair:'Vincular de nuevo',
+ setup:'Usar con tu TV',why:'Safari no permite que un sitio hable directamente con la TV. Una computadora en la misma red hace de puente.',s1:'En la computadora, instala <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a>.',s2:'Descarga el <a href="/controle/ponte.mjs" download>puente (ponte.mjs)</a>.',s3:'En la Terminal, en la carpeta del archivo, ejecuta <code>node ponte.mjs</code>.',s4:'Escribe aquí la dirección que aparezca:',go:'Abrir control',tip:'El control se abre en la dirección de la computadora. Para tener un icono, usa Compartir y Agregar a inicio.',bad:'Usa la dirección que muestra el puente, como 192.168.0.10:8090.'}};
+const code = (navigator.languages || [navigator.language]).map(l => l.slice(0, 2)).find(l => T[l]) || 'en';
+const t = k => T[code][k] || k;
+document.documentElement.lang = code === 'pt' ? 'pt-BR' : code;
+document.title = t('app');
+const $ = id => document.getElementById(id);
+const memory = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+// A ponte sempre serve a página por http; no site (https) é só demonstração.
+const live = location.protocol === 'http:' && !/carolinew\.net$/.test(location.hostname);
+let s = { phase: 'idle', apps: [], inputs: [], found: [] }, bridge = true, open = null, lastDemo = '';
+
+$('nums').innerHTML = [[1, 2, 3], [4, 5, 6], [7, 8, 9]].map(r => `<div class="r">${r.map(n => `<button class="k num" data-k="${n}">${n}</button>`).join('')}</div>`).join('') +
+  `<div class="r"><button class="k sm" data-k="LIST" data-t="list"></button><button class="k num" data-k="0">0</button><button class="k" data-k="SCREEN_REMOTE" data-l="screen"><svg viewBox="0 0 24 24"><circle class="f" cx="5" cy="12" r="2"/><circle class="f" cx="12" cy="12" r="2"/><circle class="f" cx="19" cy="12" r="2"/></svg></button></div>`;
+document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+document.querySelectorAll('[data-l]').forEach(e => { e.setAttribute('aria-label', t(e.dataset.l)); e.title = t(e.dataset.l); });
+$('close').textContent = t('done');
+
+function send(c) {
+  if (!live) { lastDemo = c.k || c.t; return render(); }
+  fetch('/api/cmd', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(c) }).catch(() => { bridge = false; render(); });
+}
+if (live) {
+  const events = new EventSource('/api/events');
+  events.onmessage = e => { bridge = true; s = JSON.parse(e.data); render(); };
+  events.onerror = () => { bridge = false; render(); };
+}
+
+const favs = [0, 1].map(i => { try { return JSON.parse(memory.get('fav' + i)); } catch { return null; } });
+const defaults = [{ title: 'Netflix', key: 'NETFLIX' }, { title: 'Prime Video', key: 'AMAZON' }];
+const statusText = () => {
+  if (!live) return t('demo');
+  if (!bridge) return t('noBridge');
+  if (!s.ip) return t('choose');
+  if (s.phase === 'failed') return t(s.error === 'pairing' ? 'pairingErr' : s.error);
+  if (s.phase === 'connected' && !s.on) return t('standby');
+  return t(s.phase);
+};
+function render() {
+  $('name').textContent = (live && s.name) || t('app');
+  const text = statusText();
+  if ($('status').textContent !== text) $('status').textContent = text;
+  $('tv').classList.toggle('ask', !live || s.phase === 'pairing' || !s.ip);
+  $('vol').textContent = s.volume ?? 'VOL';
+  $('mute').classList.toggle('on', !!s.muted);
+  $('mute').setAttribute('aria-pressed', !!s.muted);
+  document.querySelectorAll('[data-fav]').forEach(b => b.textContent = (favs[b.dataset.fav] || defaults[b.dataset.fav]).title);
+  if (open === 'tvs' && live) drawTVs();
+}
+
+// ---------- Teclas ----------
+const act = {
+  power: () => send({ t: 'power' }),
+  mute: () => { if (!live) s.muted = !s.muted; send({ t: 'mute' }); },
+};
+function fire(b) {
+  const d = b.dataset;
+  if (d.k) send({ t: 'key', k: d.k });
+  else if (d.do) act[d.do]();
+  else if (d.open) panels[d.open]();
+  else if (d.fav) { const f = favs[d.fav]; send(f ? { t: 'app', id: f.id } : { t: 'key', k: defaults[d.fav].key }); }
+}
+document.querySelectorAll('#remote button:not(#ok)').forEach(b => {
+  let timer, held = false, inside = false;
+  const stop = () => { clearTimeout(timer); clearInterval(timer); b.classList.remove('down'); };
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  b.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    b.classList.add('down');
+    held = false; inside = true;
+    navigator.vibrate?.(8);
+    if ('rep' in b.dataset) {
+      fire(b); held = true;
+      timer = setTimeout(() => { timer = setInterval(() => fire(b), 140); }, 450);
+    } else if (b.dataset.hold || b.dataset.fav) {
+      timer = setTimeout(() => {
+        held = true; navigator.vibrate?.(20);
+        b.dataset.fav ? panels.fav(b.dataset.fav) : send({ t: 'key', k: b.dataset.hold });
+      }, 600);
+    }
+  });
+  for (const e of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(e, stop);
+  // O clique também cobre teclado e leitor de tela.
+  b.addEventListener('click', () => { if (inside && held) { inside = held = false; return; } inside = false; fire(b); });
+});
+
+// OK: tocar confirma, arrastar na vertical rola (como a rodinha).
+{
+  const ok = $('ok'); let y = null, moved = false;
+  ok.addEventListener('pointerdown', e => { y = e.clientY; moved = false; ok.setPointerCapture(e.pointerId); ok.classList.add('down'); navigator.vibrate?.(8); });
+  ok.addEventListener('pointermove', e => {
+    if (y === null || Math.abs(e.clientY - y) < 10) return;
+    send({ t: 'scroll', dy: Math.round(e.clientY - y) }); y = e.clientY; moved = true;
+  });
+  const end = () => { y = null; ok.classList.remove('down'); };
+  ok.addEventListener('pointerup', end); ok.addEventListener('pointercancel', end);
+  ok.addEventListener('click', () => { if (moved) { moved = false; return; } send({ t: 'key', k: 'ENTER' }); });
+}
+addEventListener('keydown', e => {
+  if ($('dlg').open || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = { ArrowUp: 'UP', ArrowDown: 'DOWN', ArrowLeft: 'LEFT', ArrowRight: 'RIGHT', Backspace: 'BACK', '+': 'VOLUMEUP', '-': 'VOLUMEDOWN' }[e.key] ||
+    (/^\d$/.test(e.key) ? e.key : e.key === 'Enter' && document.activeElement === document.body ? 'ENTER' : null);
+  if (k) { e.preventDefault(); send({ t: 'key', k }); }
+});
+
+// ---------- Painéis ----------
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+function show(id, title, ...nodes) {
+  open = id;
+  $('title').textContent = title;
+  $('content').replaceChildren(...nodes);
+  if (!$('dlg').open) $('dlg').showModal();
+}
+$('close').onclick = () => $('dlg').close();
+$('dlg').addEventListener('close', () => open = null);
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+const list = (items, pick) => items.length
+  ? items.map(i => el('button', { className: 'item', onclick: () => { pick(i); $('dlg').close(); } }, i.title))
+  : [el('p', { textContent: t('empty') })];
+
+const panels = {
+  inputs: () => show('inputs', t('inputs'), ...list(s.inputs, i => send({ t: 'input', id: i.id }))),
+  fav: n => show('fav', t('pickApp'), ...list(s.apps, a => { favs[n] = a; memory.set('fav' + n, JSON.stringify(a)); render(); })),
+  voice() {
+    const box = el('input', { placeholder: t('ph'), enterKeyHint: 'send', autocapitalize: 'none' });
+    box.setAttribute('aria-label', t('ph'));
+    const form = el('form', {}, box, el('button', { className: 'item main', textContent: t('send') }));
+    form.onsubmit = e => { e.preventDefault(); if (box.value) send({ t: 'text', v: box.value }); box.value = ''; box.focus(); };
+    show('voice', t('voice'), form, el('p', { textContent: t('voiceHelp') }),
+      el('button', { className: 'item', textContent: t('del'), onclick: () => send({ t: 'del' }) }),
+      el('button', { className: 'item', textContent: t('enter'), onclick: () => send({ t: 'enter' }) }));
+    box.focus();
+  },
+  touch() {
+    const area = el('div', { textContent: t('move') }), strip = el('div', { textContent: '↕' });
+    strip.setAttribute('aria-label', t('scroll'));
+    drag(area, (dx, dy) => send({ t: 'move', dx: dx * 2, dy: dy * 2 }), () => send({ t: 'click' }));
+    drag(strip, (dx, dy) => send({ t: 'scroll', dy }), () => {});
+    show('touch', t('touch'), el('div', { id: 'pad' }, area, strip),
+      el('button', { className: 'item', textContent: t('back'), onclick: () => send({ t: 'key', k: 'BACK' }) }));
+  },
+};
+// Junta os movimentos e envia no máximo 30 vezes por segundo.
+function drag(node, move, tap) {
+  let last = null, dx = 0, dy = 0, total = 0, timer = null;
+  const flush = () => { timer = null; const x = Math.round(dx), y = Math.round(dy); if (x || y) { move(x, y); dx -= x; dy -= y; } };
+  node.addEventListener('pointerdown', e => { last = e; dx = dy = total = 0; node.setPointerCapture(e.pointerId); });
+  node.addEventListener('pointermove', e => {
+    if (!last) return;
+    const x = e.clientX - last.clientX, y = e.clientY - last.clientY;
+    last = e; dx += x; dy += y; total += Math.abs(x) + Math.abs(y);
+    if (total > 6) timer ??= setTimeout(flush, 33);
+  });
+  node.addEventListener('pointerup', () => { if (last && total <= 6) { navigator.vibrate?.(8); tap(); } last = null; });
+  node.addEventListener('pointercancel', () => last = null);
+}
+
+const ipBox = el('input', { inputMode: 'decimal', placeholder: '192.168.0.20', id: 'ip' });
+const tvBox = el('div');
+function drawTVs() {
+  const rows = s.found.map(f => el('button', { className: 'item', onclick: () => { send({ t: 'use', ip: f.ip, name: f.name }); $('dlg').close(); } }, f.name, el('small', { textContent: f.ip })));
+  tvBox.replaceChildren(
+    ...(s.ip ? [el('p', { textContent: `${s.name} (${s.ip})` }),
+      el('button', { className: 'item', textContent: t('again'), onclick: () => { send({ t: 'connect' }); $('dlg').close(); } }),
+      el('button', { className: 'item', textContent: t('repair'), onclick: () => { send({ t: 'pair' }); $('dlg').close(); } })] : []),
+    ...rows,
+    ...(!s.searching && searched && !rows.length ? [el('p', { textContent: t('none') })] : []),
+    el('button', { className: 'item main', disabled: s.searching, textContent: t(s.searching ? 'searching' : 'search'), onclick: () => { searched = true; send({ t: 'find' }); } }));
+}
+let searched = false;
+$('tv').onclick = () => {
+  if (live) {
+    const form = el('form', {}, el('label', { htmlFor: 'ip', textContent: t('ip') }), ipBox, el('button', { className: 'item', textContent: t('use') }));
+    form.onsubmit = e => { e.preventDefault(); const ip = ipBox.value.trim().replace(/,/g, '.'); if (ip) { send({ t: 'use', ip }); $('dlg').close(); } };
+    drawTVs();
+    show('tvs', t('tvs'), tvBox, form);
+    if (!s.ip && !searched) { searched = true; send({ t: 'find' }); }
+    return;
+  }
+  const address = el('input', { id: 'addr', inputMode: 'url', autocapitalize: 'none', placeholder: '192.168.0.10:8090', value: memory.get('bridge') || '' });
+  const warn = el('p', { hidden: true, textContent: t('bad') });
+  warn.setAttribute('role', 'alert');
+  const form = el('form', {}, el('label', { htmlFor: 'addr', textContent: t('s4') }), address, warn, el('button', { className: 'item main', textContent: t('go') }));
+  form.onsubmit = e => {
+    e.preventDefault();
+    const m = address.value.trim().replace(/^https?:\/\//, '').replace(/\/$/, '')
+      .match(/^((?:10\.\d+|172\.(?:1[6-9]|2\d|3[01])|192\.168|169\.254)\.\d+\.\d+)(?::(\d+))?$/);
+    if (!m) { warn.hidden = false; return; }
+    const target = `${m[1]}:${m[2] || 8090}`;
+    memory.set('bridge', target);
+    location.href = `http://${target}/`;
+  };
+  show('setup', t('setup'), el('p', { textContent: t('why') }), el('ol', { innerHTML: `<li>${t('s1')}</li><li>${t('s2')}</li><li>${t('s3')}</li>` }), form, el('p', { textContent: t('tip') }));
+};
+render();
+})();
+</script>
+</body>
+</html>
