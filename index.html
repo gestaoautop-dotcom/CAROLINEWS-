@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Caroline Wilhelm S.">
-  <meta property="og:title" content="Caroline Wilhelm S. | Developer, Designer & Creator">
+  <meta property="og:title" content="CWS Work | Caroline Wilhelm S. — Developer, Designer & Creator">
   <meta property="og:description" content="Custom software, purposeful websites and thoughtful digital experiences for businesses worldwide.">
   <meta property="og:url" content="https://carolinew.net/">
   <meta property="og:image" content="https://carolinew.net/img/caroline-about-verified.webp">
@@ -30,7 +30,7 @@
     .cws-site-footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
     @media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto!important}}
   </style>
-  <title>Caroline W. S. | Brand, Websites &amp; Custom Software</title>
+  <title>CWS Work | Caroline W. S. — Human Creativity</title>
 
   <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -50,6 +50,7 @@
   <link rel="stylesheet" href="language.css">
   <link rel="stylesheet" href="dev-background.css">
   <link rel="stylesheet" href="solutions-claw.css">
+  <link rel="stylesheet" href="cws-work-editorial.css?v=20261222">
 </head>
 <body>
   <a class="skip-to-content" href="#home">Skip to main content</a>
@@ -57,7 +58,7 @@
   <!-- ================= NAVBAR ================= -->
   <nav class="navbar navbar-expand-lg fixed-top custom-nav sticky">
     <div class="container">
-      <a class="navbar-brand logo" href="#home">CWS</a>
+      <a class="navbar-brand logo" href="#home">cws<span class="cws-logo-slash">/</span>work</a>
 
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
               data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
@@ -71,13 +72,19 @@
             <a href="#home" class="nav-link">Home</a>
           </li>
           <li class="nav-item">
-            <a href="#about" class="nav-link">About</a>
+            <a href="#portfolio" class="nav-link">Work</a>
+          </li>
+          <li class="nav-item">
+            <a href="#lab" class="nav-link">Lab</a>
+          </li>
+          <li class="nav-item">
+            <a href="#journal" class="nav-link">Notes</a>
           </li>
           <li class="nav-item">
             <a href="#services" class="nav-link">Services</a>
           </li>
           <li class="nav-item">
-            <a href="#portfolio" class="nav-link">Portfolio</a>
+            <a href="#about" class="nav-link">About</a>
           </li>
           <li class="nav-item">
             <a href="#contact" class="nav-link">Contact</a>
@@ -96,75 +103,213 @@
   </nav>
 
   <!-- ================= HERO / HOME ================= -->
-  <section class="home" id="home">
-    <div class="dev-backdrop" aria-hidden="true" data-language-ignore>
-      <div class="dev-editor">
-        <div class="dev-editor-top"><span class="dev-window-dots"><i></i><i></i><i></i></span><span>caroline / workspace</span><span class="dev-editor-branch">main</span></div>
-        <div class="dev-editor-body">
-          <div class="dev-explorer"><span class="dev-explorer-label">EXPLORER</span><div>⌄ &nbsp; workspace</div><div class="dev-file-indent">⌄ &nbsp; src</div><div class="dev-file-indent dev-file-active">&nbsp; &nbsp; workspace.tsx</div><div class="dev-file-indent">&nbsp; &nbsp; identity.ts</div><div class="dev-file-indent">&nbsp; &nbsp; experience.css</div><div>⌄ &nbsp; components</div><div class="dev-file-indent">&nbsp; &nbsp; Brand.tsx</div><div class="dev-file-indent">&nbsp; &nbsp; Dashboard.tsx</div><div class="dev-file-indent">&nbsp; &nbsp; Workflow.tsx</div><div>&nbsp; &nbsp; package.json</div></div>
-          <div class="dev-editor-source">
-            <div class="dev-file-tab"><span>TSX</span> workspace.tsx <b>×</b></div>
-            <div class="dev-breadcrumb">src &nbsp; / &nbsp; workspace.tsx &nbsp; / &nbsp; Workspace</div>
-            <ol class="dev-code">
-              <li><code><span class="dev-purple">import</span> { useMemo } <span class="dev-purple">from</span> <span class="dev-green">"react"</span>;</code></li>
-              <li><code> </code></li>
-              <li><code><span class="dev-purple">type</span> <span class="dev-yellow">Module</span> = <span class="dev-green">"clients"</span> | <span class="dev-green">"scheduling"</span> | <span class="dev-green">"projects"</span>;</code></li>
-              <li><code><span class="dev-purple">type</span> <span class="dev-yellow">Business</span> = {</code></li>
-              <li><code>  brand: <span class="dev-yellow">string</span>;</code></li>
-              <li><code>  purpose: <span class="dev-yellow">string</span>;</code></li>
-              <li><code>  modules: <span class="dev-yellow">Module</span>[];</code></li>
-              <li><code>};</code></li>
-              <li><code> </code></li>
-              <li><code><span class="dev-comment">// Start with the business. Build around its people.</span></code></li>
-              <li><code><span class="dev-purple">const</span> business: <span class="dev-yellow">Business</span> = {</code></li>
-              <li><code>  brand: <span class="dev-green">"Your identity"</span>,</code></li>
-              <li><code>  purpose: <span class="dev-green">"Make the everyday work better"</span>,</code></li>
-              <li><code>  modules: [<span class="dev-green">"clients"</span>, <span class="dev-green">"scheduling"</span>, <span class="dev-green">"projects"</span>],</code></li>
-              <li><code>};</code></li>
-              <li><code> </code></li>
-              <li><code><span class="dev-purple">export default function</span> <span class="dev-blue">Workspace</span>() {</code></li>
-              <li><code>  <span class="dev-purple">const</span> modules = <span class="dev-blue">useMemo</span>(() =&gt; business.modules, []);</code></li>
-              <li><code> </code></li>
-              <li class="dev-current-line"><code>  <span class="dev-purple">return</span> (</code></li>
-              <li><code>    &lt;<span class="dev-red">main</span> <span class="dev-yellow">className</span>=<span class="dev-green">"custom-experience"</span>&gt;</code></li>
-              <li><code>      &lt;<span class="dev-red">header</span>&gt;{business.brand}&lt;/<span class="dev-red">header</span>&gt;</code></li>
-              <li><code>      &lt;<span class="dev-red">p</span>&gt;{business.purpose}&lt;/<span class="dev-red">p</span>&gt;</code></li>
-              <li><code>      &lt;<span class="dev-red">nav</span>&gt;</code></li>
-              <li><code>        {modules.<span class="dev-blue">map</span>((module) =&gt; (</code></li>
-              <li><code>          &lt;<span class="dev-red">a</span> <span class="dev-yellow">key</span>={module} <span class="dev-yellow">href</span>={<span class="dev-green">`/${module}`</span>}&gt;</code></li>
-              <li><code>            {module}</code></li>
-              <li><code>          &lt;/<span class="dev-red">a</span>&gt;</code></li>
-              <li><code>        ))}</code></li>
-              <li><code>      &lt;/<span class="dev-red">nav</span>&gt;</code></li>
-              <li><code>    &lt;/<span class="dev-red">main</span>&gt;</code></li>
-              <li><code>  );</code></li>
-              <li><code>}</code></li>
-            </ol>
+  <section class="home cws-editorial-hero" id="home" aria-labelledby="hero-title">
+    <div class="cws-hero-inner">
+      <div class="cws-hero-copy">
+        <p class="cws-hero-role">Caroline W. S. / Developer, designer, creator</p>
+        <h1 id="hero-title"><span>Human creativity.</span><span>Brilliantly functional.</span></h1>
+        <p class="cws-hero-lede">I design and develop software, websites and digital products around real business problems.</p>
+        <div class="cws-hero-actions"><a class="cws-primary" href="#portfolio">Discover my work</a><a class="cws-secondary" href="#contact">Let's talk about your project</a></div>
+      </div>
+      <div class="cws-hero-projects">
+        <a class="cws-hero-project cws-hero-project-main" href="/work/autoperfect.html">
+          <img src="/work/img/autoperfect-site.webp" alt="Autoperfect website homepage" fetchpriority="high" width="1200" height="675">
+          <div><span>Autoperfect</span><small>Website + system in development</small></div>
+        </a>
+        <a class="cws-hero-project cws-hero-project-secondary" href="/work/asi-capital.html">
+          <img src="/portfolio-cases/asi-site.webp" alt="ASI Capital website homepage" width="1408" height="613">
+          <div><span>ASI Capital</span><small>Brand + digital experience</small></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PORTFOLIO ================= -->
+  <section id="portfolio" class="work-section" aria-labelledby="work-title">
+    <div class="work-container">
+      <header class="work-header">
+        <div><p class="work-eyebrow">Selected work / Case studies</p>
+          <h2 id="work-title">I built this.</h2></div>
+        <p class="work-intro">Every project starts with a problem. Explore what I developed, why I chose that approach and how it works.</p>
+      </header>
+      <div class="work-filters" role="group" aria-label="Filter projects">
+        <button type="button" data-work-filter="all" aria-pressed="true">All <span>05</span></button>
+        <button type="button" data-work-filter="identity" aria-pressed="false">Brand identity <span>02</span></button>
+        <button type="button" data-work-filter="sites" aria-pressed="false">Websites <span>05</span></button>
+        <button type="button" data-work-filter="sistemas" aria-pressed="false">Software &amp; automation <span>03</span></button>
+      </div>
+      <p id="work-status" class="work-sr-only" role="status" aria-live="polite">5 projects shown.</p>
+      <div class="work-grid">
+
+        <article class="work-card work-feature" data-work-tags="sites sistemas">
+          <a class="work-cover ap-motion" href="/work/autoperfect.html" aria-label="Autoperfect Canoas case study" data-ap-motion>
+            <div class="ap-scene"><img class="ap-bg" src="work/motion/autoperfect-bg.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"><span class="ap-gleam" aria-hidden="true"></span><img class="ap-shell" src="work/motion/autoperfect-shell.webp" width="852" height="455" alt="" loading="lazy" decoding="async"><canvas class="ap-dust" aria-hidden="true"></canvas></div>
+            <span class="ap-vignette" aria-hidden="true"></span>
+            <span class="ap-label" aria-hidden="true" data-language-ignore>AUTOPERFECT CANOAS</span>
+            <span class="ap-copy" aria-hidden="true"><small>From dirt to shine, in one move.</small><strong data-language-ignore>Apaixone-se<br>pelo seu carro<br><em>de novo.</em></strong></span>
+          </a>
+          <div class="work-card-body">
+            <p class="work-category">Website · Operations software · Automation</p>
+            <h3>Autoperfect Canoas</h3>
+            <p>From paper notebooks to a connected workflow: I developed the website and started building a custom system for cash flow, service orders and the customer experience.</p>
+            <p class="work-links"><a class="portfolio-project-link" href="/work/autoperfect.html">Read the case study →</a><a class="work-site-link" href="https://autoperfectcanoas.com.br/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></p>
           </div>
-        </div>
-        <div class="dev-editor-status"><span>⎇ main &nbsp; ✓</span><span>TypeScript React &nbsp; UTF-8 &nbsp; Ln 20, Col 11</span></div>
+        </article>
+
+        <article class="work-card work-feature" data-work-tags="identity sites sistemas">
+          <a class="work-cover work-photo" href="/work/asi-capital.html" aria-label="ASI Capital case study"><img src="portfolio-cases/asi-site.webp" width="1408" height="613" alt="ASI Capital website homepage" loading="lazy" decoding="async"></a>
+          <div class="work-card-body">
+            <p class="work-category">Rebranding · Website · Content · Platform</p>
+            <h3>ASI Capital</h3>
+            <p>How I connected the brand, a trilingual website, content and management tools for a corporate credit advisory firm.</p>
+            <p class="work-links"><a class="portfolio-project-link" href="/work/asi-capital.html">Read the case study →</a><a class="work-site-link" href="https://www.asicapital.com.br/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></p>
+          </div>
+        </article>
+
+        <article class="work-card" data-work-tags="sites sistemas">
+          <a class="work-cover portfolio-preview-card" href="/work/irvine-atlas.html" aria-label="Irvine Atlas case study"><img src="portfolio-covers/irvine-cover.webp" alt="Screenshot of the Irvine Atlas business directory homepage" loading="lazy" decoding="async"></a>
+          <div class="work-card-body">
+            <p class="work-category">Public Data · Business Directory · Software</p>
+            <h3>Irvine Atlas</h3>
+            <p>22,221 public business records from Irvine, California, turned into a directory people can actually browse.</p>
+            <p class="work-links"><a class="portfolio-project-link" href="/work/irvine-atlas.html">Read the case study →</a><a class="work-site-link" href="https://carolinew.net/business-guide" target="_blank" rel="noopener noreferrer">Visit website ↗</a></p>
+          </div>
+        </article>
+
+        <article class="work-card" data-work-tags="sites">
+          <a class="work-cover portfolio-preview-card" href="/work/vista.html" aria-label="VISTA case study"><img src="vista-cover.webp" alt="Screenshot of the VISTA ophthalmology website homepage" loading="lazy" decoding="async"></a>
+          <div class="work-card-body">
+            <p class="work-category">Healthcare Website · UX/UI · Concept</p>
+            <h3>VISTA</h3>
+            <p>An ophthalmology website concept that starts with what patients feel, not with medical terms.</p>
+            <p class="work-links"><a class="portfolio-project-link" href="/work/vista.html">Read the case study →</a><a class="work-site-link" href="https://healthcare.carolinew.net/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></p>
+          </div>
+        </article>
+
+        <article class="work-card" data-work-tags="identity sites">
+          <a class="work-cover portfolio-preview-card mora-album-preview" href="/work/mora.html" aria-label="MORA case study">
+            <span class="mora-album-preview-photo" aria-hidden="true"></span>
+            <span class="mora-album-preview-nav" aria-hidden="true"><span class="mora-album-preview-logo">MORA<small>REAL ESTATE</small></span><span class="mora-album-preview-nav-items">Buy&nbsp;&nbsp; Sell&nbsp;&nbsp; Properties&nbsp;&nbsp; About&nbsp;&nbsp; Journal&nbsp;&nbsp; Contact</span><span class="mora-album-preview-top-button">Get in Touch ↗</span></span>
+            <span class="mora-album-preview-body" aria-hidden="true"><span class="mora-album-preview-kicker">MODERN LIVING. TIMELESS VALUE.</span><span class="mora-album-preview-title">Your next client<br>is already looking.</span><span class="mora-album-preview-description">A real estate experience built around people, property<br>and possibility. We help you buy, sell and invest<br>with confidence.</span><span class="mora-album-preview-button">Explore the Properties ↗</span></span>
+            
+          </a>
+          <div class="work-card-body">
+            <p class="work-category">Real Estate · Branding · Website · Concept</p>
+            <h3>MORA</h3>
+            <p>A concept case for agency owners: audit, brand, positioning and website designed as one thing.</p>
+            <p class="work-links"><a class="portfolio-project-link" href="/work/mora.html">Read the case study →</a><a class="work-site-link" href="https://realestate.carolinew.net/demo" target="_blank" rel="noopener noreferrer">Visit website ↗</a></p>
+          </div>
+        </article>
+
+
       </div>
+      <div class="work-cta"><p>Need a brand, a website, a system or all three, talking to each other?</p><a href="#contact">Tell me about your project <span aria-hidden="true">↗</span></a></div>
+      <p class="work-endnote">Looking for more independent research and concepts? <a href="#project-directory">Project directory</a></p>
     </div>
-    <div class="home-overlay"></div>
+  </section>
 
-    <div class="container">
-      <div class="home-content text-center">
-        <h5 class="home-subtitle">Hello &amp; Welcome</h5>
-
-        <h1 class="home-title">
-          I'm <strong><span id="typed-text">a developer.</span></strong><span class="cursor" aria-hidden="true"></span>
-        </h1>
-
-        <div class="social-list"><a href="#contact">Contact</a></div>
-
-        
+  <section id="lab" class="cws-lab" aria-labelledby="lab-title">
+    <div class="cws-editorial-wrap">
+      <header class="cws-editorial-head">
+        <div><p class="cws-section-label">Independent projects</p><h2 id="lab-title">Ideas into products.</h2></div>
+        <p>My own field of experimentation: I investigate everyday problems and develop tools, prototypes and new ways of working.</p>
+      </header>
+      <div class="cws-lab-grid">
+        <article class="cws-lab-card">
+          <p class="cws-lab-status">Independent project · In development</p>
+          <h3>Agente de Obras UCI</h3>
+          <p>Building my own house made me think about a tool to organize expenses, purchases and suppliers. A project born from a real need.</p>
+          <span class="cws-lab-domain">Construction · Product design</span>
+        </article>
+        <article class="cws-lab-card">
+          <p class="cws-lab-status">Research & prototype</p>
+          <h3>Cachoeirinha 360°</h3>
+          <p>A proposal to connect urban planning, public information and technology in a long-term vision for a city.</p>
+          <span class="cws-lab-domain">Public innovation · Urban intelligence</span>
+        </article>
+        <article class="cws-lab-card">
+          <p class="cws-lab-status">Product concept · In development</p>
+          <h3>SMEZI ADS Control</h3>
+          <p>Exploring how advertising platforms and intelligent alerts could come together in a clearer space for decision-making.</p>
+          <span class="cws-lab-domain">Software · AI · Business</span>
+        </article>
       </div>
+      <div class="cws-lab-footer"><a href="#project-directory">Explore the project directory</a><a href="#contact">Have a problem worth solving?</a></div>
     </div>
+  </section>
 
-    <!-- Indicador de scroll (mouse) -->
-    <a href="#about" class="scroll-down" aria-label="Scroll to the next section">
-      <span class="mouse"><span class="wheel"></span></span>
-    </a>
+  <section id="journal" class="cws-journal" aria-labelledby="journal-title">
+    <div class="cws-editorial-wrap">
+      <header class="cws-editorial-head">
+        <div><p class="cws-section-label">CWS Work</p><h2 id="journal-title">Notes from my workspace.</h2></div>
+        <p>Ideas, opinions and decisions behind the things I develop.</p>
+      </header>
+      <div class="cws-journal-grid">
+        <article>
+          <p class="cws-note-type">On development</p>
+          <h3>From a notebook to software.</h3>
+          <p>I prefer to understand what people already do before designing how technology can help them do it better.</p>
+          <a href="/work/autoperfect.html">See the case in practice</a>
+        </article>
+        <article>
+          <p class="cws-note-type">On design</p>
+          <h3>I wouldn't start a website by choosing colors.</h3>
+          <p>Aesthetics matter, but I first need to understand who the site is for, what they need to find and what decision it should help them make.</p>
+          <a href="/work/asi-capital.html">Explore the ASI Capital case</a>
+        </article>
+        <article>
+          <p class="cws-note-type">On technology</p>
+          <h3>Curiosity is my favorite programming language.</h3>
+          <p>The tools change; the interesting part is asking better questions and turning the answers into something useful.</p>
+          <a href="#lab">Explore my experiments</a>
+        </article>
+      </div>
+      <a class="cws-journal-social" href="https://www.instagram.com/cws_work/" target="_blank" rel="noopener noreferrer">Follow more work and creative process on @cws_work</a>
+    </div>
+  </section>
+
+  <section class="cws-campaign" aria-labelledby="campaign-title">
+    <div class="cws-editorial-wrap cws-campaign-inner">
+      <div><h2 id="campaign-title">Your website called.</h2><p>It needs an upgrade.</p></div>
+      <a href="#services">Explore what we can build</a>
+    </div>
+  </section>
+  <!-- ================ SERVICES & PRICING (HOME) ================ -->
+  <section id="services" class="cws-pricing" aria-labelledby="cws-pricing-title">
+    <div class="cws-pricing-inner">
+      <p class="cws-pricing-overline">Services / Project-based pricing</p>
+      <div class="cws-pricing-head">
+        <h2 id="cws-pricing-title">Let's build what your business needs.</h2>
+        <p class="cws-pricing-lead">Start with the problem you want to solve. Together we define the right scope, from brand strategy to a connected digital workflow.</p>
+      </div>
+      <div class="cws-pricing-grid">
+        <article class="cws-plan" aria-labelledby="plan-brand">
+          <p class="cws-plan-num"><span>01 / Identity</span><span>BRAND</span></p>
+          <h3 class="cws-plan-title" id="plan-brand">Brand identity</h3>
+          <p class="cws-plan-desc">A clear, distinctive brand built to be recognized and remembered.</p>
+          <div class="cws-price-line"><span class="cws-from">Custom scope</span><p class="cws-price">Let’s talk.</p><p class="cws-price-help">Tell me what you want to build.</p></div>
+          <ul><li>Brand discovery and direction</li><li>Logo and visual identity system</li><li>Colors, typography and applications</li><li>Essential brand guidelines</li></ul><p class="cws-plan-process"><strong>Process:</strong> Discovery → Direction → Design → Refinement → Handover.<br><strong>Deliverables:</strong> Identity files, brand assets and guidelines.<br><strong>Timeline:</strong> Estimated after a scope review.</p>
+          <a href="#portfolio" data-work-open="identity" aria-label="Explore brand identity work">Explore work <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="cws-plan cws-plan-featured" aria-labelledby="plan-site">
+          <p class="cws-plan-num"><span>02 / Presence</span><span>WEBSITE</span></p>
+          <h3 class="cws-plan-title" id="plan-site">Business website</h3>
+          <p class="cws-plan-desc">A distinctive, responsive website that makes your business easy to trust and understand.</p>
+          <div class="cws-price-line"><span class="cws-from">Custom scope</span><p class="cws-price">Let’s talk.</p><p class="cws-price-help">Tell me what you want to build.</p></div>
+          <ul><li>Strategy, UX and visual design</li><li>Responsive page development</li><li>Motion and clear calls to action</li><li>SEO foundations and launch setup</li></ul><p class="cws-plan-process"><strong>Process:</strong> Discovery → UX/UI → Development → Testing → Launch.<br><strong>Deliverables:</strong> Responsive website, SEO essentials and launch handover.<br><strong>Timeline:</strong> Estimated after a scope review.</p>
+          <a href="#portfolio" data-work-open="sites" aria-label="Explore website projects">Explore work <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="cws-plan" aria-labelledby="plan-system">
+          <p class="cws-plan-num"><span>03 / Efficiency</span><span>SOFTWARE</span></p>
+          <h3 class="cws-plan-title" id="plan-system">Website + system</h3>
+          <p class="cws-plan-desc">Your digital presence and business workflows connected in one purposeful solution.</p>
+          <div class="cws-price-line"><span class="cws-from">Custom scope</span><p class="cws-price">Let’s talk.</p><p class="cws-price-help">Tell me what you want to build.</p></div>
+          <ul><li>Custom website and interface</li><li>Client, lead or operations workflow</li><li>Role-based access where needed</li><li>Documentation and handover</li></ul><p class="cws-plan-process"><strong>Process:</strong> Requirements → Architecture → Design → Development → Testing → Handover.<br><strong>Deliverables:</strong> Agreed software modules, documentation and access handover.<br><strong>Timeline:</strong> Defined after technical assessment.</p>
+          <a href="#portfolio" data-work-open="sistemas" aria-label="Explore custom system work">Explore work <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <div class="cws-pricing-foot"><p>Every project is scoped individually. Contact me to discuss your goals, timeline, requirements and a tailored proposal.</p><a href="#about">Learn about my approach <span aria-hidden="true">↗</span></a></div>
+    </div>
   </section>
 
   <!-- ================= SOBRE MIM ================= -->
@@ -183,14 +328,15 @@
              alt="Caroline W. S. at a professional event" loading="lazy" decoding="async">
       </figure>
       <div class="about-offer">
-        <p class="about-eyebrow">Brand + technology + direction</p>
-        <h3>Solutions that change how your brand is <strong>seen and remembered</strong> by your customers.</h3>
-        <p class="about-description">I build websites, software and digital experiences that connect your brand, technology and the real needs of your business.</p>
-        <a class="about-cta" href="#services">Let's transform your digital presence <span aria-hidden="true">↗</span></a>
+        <p class="about-eyebrow">How I work</p>
+        <h3>Before writing code, I want to understand how your business works.</h3>
+        <p class="about-description">My approach brings together business, UX, design and development. The goal is technology that fits the people, the process and the decisions behind each business.</p>
+        <a class="about-cta" href="#contact">Tell me what you want to solve</a>
       </div>
     </div>
   </section>
 
+<style>.cws-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.cws-directory-group{border-top:1px solid currentColor;padding-top:18px}.cws-directory-group h3{font-size:1.2rem;font-weight:600;margin-bottom:18px}.cws-directory-group article{padding:12px 0;border-bottom:1px solid #8884}.cws-directory-group h4{font-size:1rem;font-weight:600;margin:0 0 5px}.cws-directory-group p{font-size:.88rem;line-height:1.6;margin:0}@media(max-width:700px){.cws-directory{grid-template-columns:1fr;gap:24px}}</style><section id="project-directory" class="work-section" aria-labelledby="directory-title"><div class="work-container"><header class="work-header"><div><p class="work-eyebrow">CWS / Research &amp; development</p><h2 id="directory-title">Project directory</h2></div><p class="work-intro">Independent initiatives, prototypes and professional work. Concepts are not presented as completed implementations.</p></header><div class="cws-directory"><div class="cws-directory-group"><h3>Public innovation</h3><article><h4>Cachoeirinha 360°</h4><p>Municipal intelligence and long-term planning prototype.</p></article><article><h4>Municipal Executive Dashboard</h4><p>Prototype for monitoring public works, budgets and management indicators.</p></article><article><h4>HydroRS</h4><p>Interactive water-resource mapping prototype for Rio Grande do Sul.</p></article><article><h4>Arroio Passinhos</h4><p>Concept study for ecological revitalization and urban drainage.</p></article><article><h4>Cachoeirinha Business Map</h4><p>Local business mapping initiative.</p></article><article><h4>Municipal Health Mapping</h4><p>Research into local healthcare services.</p></article><article><h4>Raio-X Público</h4><p>Public finance and transparency concept.</p></article></div><div class="cws-directory-group"><h3>Health &amp; accessibility</h3><article><h4>Endometriose em Foco</h4><p>Health information website project.</p></article><article><h4>Brasil Acessível</h4><p>Accessibility initiative.</p></article><article><h4>Interactive Health Intelligence</h4><p>Digital health exploration project.</p></article></div><div class="cws-directory-group"><h3>Business &amp; design</h3><article><h4>Starbase Atlas</h4><p>Territorial digital project in development.</p></article><article><h4>Saulo Scarin</h4><p>Commercial positioning and digital strategy proposal.</p></article></div></div></div></section>
   <!-- ================= SOLUTIONS ================= -->
   <section class="claw-solutions" id="solutions" aria-labelledby="claw-title" hidden data-feature-enabled="false" style="display:none!important">
     <div class="claw-layout">
@@ -246,134 +392,11 @@
     <p class="claw-live" role="status" aria-live="polite" data-language-ignore></p>
   </section>
 
-  <!-- ================ SERVICES & PRICING (HOME) ================ -->
-  <section id="services" class="cws-pricing" aria-labelledby="cws-pricing-title">
-    <div class="cws-pricing-inner">
-      <p class="cws-pricing-overline">Services / Project-based pricing</p>
-      <div class="cws-pricing-head">
-        <h2 id="cws-pricing-title">Built for your<br><span>next move.</span></h2>
-        <p class="cws-pricing-lead">Brand, websites and custom software designed around your business. Clear scope, thoughtful design and ownership of what we build.</p>
-      </div>
-      <div class="cws-pricing-grid">
-        <article class="cws-plan" aria-labelledby="plan-brand">
-          <p class="cws-plan-num"><span>01 / Identity</span><span>BRAND</span></p>
-          <h3 class="cws-plan-title" id="plan-brand">Brand identity</h3>
-          <p class="cws-plan-desc">A clear, distinctive brand built to be recognized and remembered.</p>
-          <div class="cws-price-line"><span class="cws-from">Custom scope</span><p class="cws-price">Let’s talk.</p><p class="cws-price-help">Tell me what you want to build.</p></div>
-          <ul><li>Brand discovery and direction</li><li>Logo and visual identity system</li><li>Colors, typography and applications</li><li>Essential brand guidelines</li></ul><p class="cws-plan-process"><strong>Process:</strong> Discovery → Direction → Design → Refinement → Handover.<br><strong>Deliverables:</strong> Identity files, brand assets and guidelines.<br><strong>Timeline:</strong> Estimated after a scope review.</p>
-          <a href="#portfolio" data-work-open="identity" aria-label="Explore brand identity work">Explore work <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="cws-plan cws-plan-featured" aria-labelledby="plan-site">
-          <p class="cws-plan-num"><span>02 / Presence</span><span>WEBSITE</span></p>
-          <h3 class="cws-plan-title" id="plan-site">Business website</h3>
-          <p class="cws-plan-desc">A distinctive, responsive website that makes your business easy to trust and understand.</p>
-          <div class="cws-price-line"><span class="cws-from">Custom scope</span><p class="cws-price">Let’s talk.</p><p class="cws-price-help">Tell me what you want to build.</p></div>
-          <ul><li>Strategy, UX and visual design</li><li>Responsive page development</li><li>Motion and clear calls to action</li><li>SEO foundations and launch setup</li></ul><p class="cws-plan-process"><strong>Process:</strong> Discovery → UX/UI → Development → Testing → Launch.<br><strong>Deliverables:</strong> Responsive website, SEO essentials and launch handover.<br><strong>Timeline:</strong> Estimated after a scope review.</p>
-          <a href="#portfolio" data-work-open="sites" aria-label="Explore website projects">Explore work <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="cws-plan" aria-labelledby="plan-system">
-          <p class="cws-plan-num"><span>03 / Efficiency</span><span>SOFTWARE</span></p>
-          <h3 class="cws-plan-title" id="plan-system">Website + system</h3>
-          <p class="cws-plan-desc">Your digital presence and business workflows connected in one purposeful solution.</p>
-          <div class="cws-price-line"><span class="cws-from">Custom scope</span><p class="cws-price">Let’s talk.</p><p class="cws-price-help">Tell me what you want to build.</p></div>
-          <ul><li>Custom website and interface</li><li>Client, lead or operations workflow</li><li>Role-based access where needed</li><li>Documentation and handover</li></ul><p class="cws-plan-process"><strong>Process:</strong> Requirements → Architecture → Design → Development → Testing → Handover.<br><strong>Deliverables:</strong> Agreed software modules, documentation and access handover.<br><strong>Timeline:</strong> Defined after technical assessment.</p>
-          <a href="#portfolio" data-work-open="sistemas" aria-label="Explore custom system work">Explore work <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
-      <div class="cws-pricing-foot"><p>Every project is scoped individually. Contact me to discuss your goals, timeline, requirements and a tailored proposal.</p><a href="#about">Learn about my approach <span aria-hidden="true">↗</span></a></div>
-    </div>
-  </section>
-
-  <!-- ================= PORTFOLIO ================= -->
-  <section id="portfolio" class="work-section" aria-labelledby="work-title">
-    <div class="work-container">
-      <header class="work-header">
-        <div><p class="work-eyebrow">Portfolio / Selected work</p>
-          <h2 id="work-title">Ideas with<br><span>form and purpose.</span></h2></div>
-        <p class="work-intro">Brand identities, websites, software, automation and content. Each project has its own page, telling what was done and where to see it live.</p>
-      </header>
-      <div class="work-filters" role="group" aria-label="Filter projects">
-        <button type="button" data-work-filter="all" aria-pressed="true">All <span>05</span></button>
-        <button type="button" data-work-filter="identity" aria-pressed="false">Brand identity <span>02</span></button>
-        <button type="button" data-work-filter="sites" aria-pressed="false">Websites <span>05</span></button>
-        <button type="button" data-work-filter="sistemas" aria-pressed="false">Software &amp; automation <span>03</span></button>
-      </div>
-      <p id="work-status" class="work-sr-only" role="status" aria-live="polite">5 projects shown.</p>
-      <div class="work-grid">
-
-        <article class="work-card work-feature" data-work-tags="identity sites sistemas">
-          <a class="work-cover work-photo" href="/work/asi-capital.html" aria-label="ASI Capital case study"><img src="portfolio-cases/asi-site.webp" width="1408" height="613" alt="ASI Capital website homepage" loading="lazy" decoding="async"></a>
-          <div class="work-card-body">
-            <p class="work-category">Rebranding · Website · Content · Platform</p>
-            <h3>ASI Capital</h3>
-            <p>A rebranding for a corporate credit advisory firm, carried into a trilingual website, a blog and the tools the team uses to keep it all running.</p>
-            <p class="work-links"><a class="portfolio-project-link" href="/work/asi-capital.html">Read the case study →</a><a class="work-site-link" href="https://www.asicapital.com.br/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></p>
-          </div>
-        </article>
-
-        <article class="work-card work-feature" data-work-tags="sites sistemas">
-          <a class="work-cover ap-motion" href="/work/autoperfect.html" aria-label="Autoperfect Canoas case study" data-ap-motion>
-            <div class="ap-scene"><img class="ap-bg" src="work/motion/autoperfect-bg.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"><span class="ap-gleam" aria-hidden="true"></span><img class="ap-shell" src="work/motion/autoperfect-shell.webp" width="852" height="455" alt="" loading="lazy" decoding="async"><canvas class="ap-dust" aria-hidden="true"></canvas></div>
-            <span class="ap-vignette" aria-hidden="true"></span>
-            <span class="ap-label" aria-hidden="true" data-language-ignore>AUTOPERFECT CANOAS</span>
-            <span class="ap-copy" aria-hidden="true"><small>From dirt to shine, in one move.</small><strong data-language-ignore>Apaixone-se<br>pelo seu carro<br><em>de novo.</em></strong></span>
-          </a>
-          <div class="work-card-body">
-            <p class="work-category">Website · Operations software · Automation</p>
-            <h3>Autoperfect Canoas</h3>
-            <p>A website for an automotive care business, and the system behind it: service orders, team, cash flow and a client area that follows each vehicle until delivery.</p>
-            <p class="work-links"><a class="portfolio-project-link" href="/work/autoperfect.html">Read the case study →</a><a class="work-site-link" href="https://autoperfectcanoas.com.br/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></p>
-          </div>
-        </article>
-
-        <article class="work-card" data-work-tags="sites sistemas">
-          <a class="work-cover portfolio-preview-card" href="/work/irvine-atlas.html" aria-label="Irvine Atlas case study"><img src="portfolio-covers/irvine-cover.webp" alt="Screenshot of the Irvine Atlas business directory homepage" loading="lazy" decoding="async"></a>
-          <div class="work-card-body">
-            <p class="work-category">Public Data · Business Directory · Software</p>
-            <h3>Irvine Atlas</h3>
-            <p>22,221 public business records from Irvine, California, turned into a directory people can actually browse.</p>
-            <p class="work-links"><a class="portfolio-project-link" href="/work/irvine-atlas.html">Read the case study →</a><a class="work-site-link" href="https://carolinew.net/business-guide" target="_blank" rel="noopener noreferrer">Visit website ↗</a></p>
-          </div>
-        </article>
-
-        <article class="work-card" data-work-tags="sites">
-          <a class="work-cover portfolio-preview-card" href="/work/vista.html" aria-label="VISTA case study"><img src="vista-cover.webp" alt="Screenshot of the VISTA ophthalmology website homepage" loading="lazy" decoding="async"></a>
-          <div class="work-card-body">
-            <p class="work-category">Healthcare Website · UX/UI · Concept</p>
-            <h3>VISTA</h3>
-            <p>An ophthalmology website concept that starts with what patients feel, not with medical terms.</p>
-            <p class="work-links"><a class="portfolio-project-link" href="/work/vista.html">Read the case study →</a><a class="work-site-link" href="https://healthcare.carolinew.net/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></p>
-          </div>
-        </article>
-
-        <article class="work-card" data-work-tags="identity sites">
-          <a class="work-cover portfolio-preview-card mora-album-preview" href="/work/mora.html" aria-label="MORA case study">
-            <span class="mora-album-preview-photo" aria-hidden="true"></span>
-            <span class="mora-album-preview-nav" aria-hidden="true"><span class="mora-album-preview-logo">MORA<small>REAL ESTATE</small></span><span class="mora-album-preview-nav-items">Buy&nbsp;&nbsp; Sell&nbsp;&nbsp; Properties&nbsp;&nbsp; About&nbsp;&nbsp; Journal&nbsp;&nbsp; Contact</span><span class="mora-album-preview-top-button">Get in Touch ↗</span></span>
-            <span class="mora-album-preview-body" aria-hidden="true"><span class="mora-album-preview-kicker">MODERN LIVING. TIMELESS VALUE.</span><span class="mora-album-preview-title">Your next client<br>is already looking.</span><span class="mora-album-preview-description">A real estate experience built around people, property<br>and possibility. We help you buy, sell and invest<br>with confidence.</span><span class="mora-album-preview-button">Explore the Properties ↗</span></span>
-            <span class="mora-album-preview-stats" aria-hidden="true"><span><b>250+</b><small>Properties Sold</small></span><span><b>$1.2B+</b><small>Total Sales Volume</small></span><span><b>15+</b><small>Years of Experience</small></span><span><b>98%</b><small>Client Satisfaction</small></span></span>
-          </a>
-          <div class="work-card-body">
-            <p class="work-category">Real Estate · Branding · Website · Concept</p>
-            <h3>MORA</h3>
-            <p>A concept case for agency owners: audit, brand, positioning and website designed as one thing.</p>
-            <p class="work-links"><a class="portfolio-project-link" href="/work/mora.html">Read the case study →</a><a class="work-site-link" href="https://realestate.carolinew.net/demo" target="_blank" rel="noopener noreferrer">Visit website ↗</a></p>
-          </div>
-        </article>
-
-
-      </div>
-      <div class="work-cta"><p>Need a brand, a website, a system or all three, talking to each other?</p><a href="#contact">Tell me about your project <span aria-hidden="true">↗</span></a></div>
-      <p class="work-endnote">Strategy, design and technology. From the first why to the final detail. <a href="#project-directory">Project directory</a></p>
-    </div>
-  </section>
-
-<style>.cws-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.cws-directory-group{border-top:1px solid currentColor;padding-top:18px}.cws-directory-group h3{font-size:1.2rem;font-weight:600;margin-bottom:18px}.cws-directory-group article{padding:12px 0;border-bottom:1px solid #8884}.cws-directory-group h4{font-size:1rem;font-weight:600;margin:0 0 5px}.cws-directory-group p{font-size:.88rem;line-height:1.6;margin:0}@media(max-width:700px){.cws-directory{grid-template-columns:1fr;gap:24px}}</style><section id="project-directory" class="work-section" aria-labelledby="directory-title"><div class="work-container"><header class="work-header"><div><p class="work-eyebrow">CWS / Research &amp; development</p><h2 id="directory-title">Project directory</h2></div><p class="work-intro">Independent initiatives, prototypes and professional work. Concepts are not presented as completed implementations.</p></header><div class="cws-directory"><div class="cws-directory-group"><h3>Public innovation</h3><article><h4>Cachoeirinha 360°</h4><p>Municipal intelligence and long-term planning prototype.</p></article><article><h4>Municipal Executive Dashboard</h4><p>Prototype for monitoring public works, budgets and management indicators.</p></article><article><h4>HydroRS</h4><p>Interactive water-resource mapping prototype for Rio Grande do Sul.</p></article><article><h4>Arroio Passinhos</h4><p>Concept study for ecological revitalization and urban drainage.</p></article><article><h4>Cachoeirinha Business Map</h4><p>Local business mapping initiative.</p></article><article><h4>Municipal Health Mapping</h4><p>Research into local healthcare services.</p></article><article><h4>Raio-X Público</h4><p>Public finance and transparency concept.</p></article></div><div class="cws-directory-group"><h3>Health &amp; accessibility</h3><article><h4>Endometriose em Foco</h4><p>Health information website project.</p></article><article><h4>Brasil Acessível</h4><p>Accessibility initiative.</p></article><article><h4>Interactive Health Intelligence</h4><p>Digital health exploration project.</p></article></div><div class="cws-directory-group"><h3>Business &amp; design</h3><article><h4>Starbase Atlas</h4><p>Territorial digital project in development.</p></article><article><h4>Saulo Scarin</h4><p>Commercial positioning and digital strategy proposal.</p></article></div></div></div></section>
 <section id="contact" class="cws-contact" aria-labelledby="contact-title">
 <div class="cws-contact-wrap">
 <p class="cws-contact-kicker">CONTACT / LET'S CONNECT</p>
 <h2 id="contact-title">Let's make something <em>work.</em></h2>
-<p>Have a project in mind? Let's discuss what we can build together.</p>
+<p>Tell me what is not working the way it should. We can discuss the right solution, scope and proposal.</p>
 <div class="cws-contact-grid">
 <a href="mailto:cwscaroline@gmail.com" aria-label="Email Caroline Wilhelm"><i class="fa-regular fa-envelope"></i><span>Email <small>cwscaroline@gmail.com</small></span></a>
 <a href="https://www.linkedin.com/in/caroline-wilhelm-2675bb1ba/" target="_blank" rel="noopener noreferrer" aria-label="Caroline Wilhelm on LinkedIn"><i class="fa-brands fa-linkedin-in"></i><span>LinkedIn ↗</span></a>
@@ -386,6 +409,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Seu JS -->
   <script src="translations.js"></script>
+  <script src="cws-work-copy.js?v=20261222"></script>
   <script>if(window.CWSCopy){window.CWSCopy=window.CWSCopy.concat([["Diretório de projetos","Project directory"],["Iniciativas independentes, protótipos e trabalhos profissionais. Conceitos não são apresentados como implementações concluídas.","Independent initiatives, prototypes and professional work. Concepts are not presented as completed implementations."],["Inovação pública","Public innovation"],["Protótipo de inteligência municipal e planejamento de longo prazo.","Municipal intelligence and long-term planning prototype."],["Protótipo para acompanhar obras, orçamento e indicadores de gestão.","Prototype for monitoring public works, budgets and management indicators."],["Protótipo de mapa interativo de recursos hídricos do Rio Grande do Sul.","Interactive water-resource mapping prototype for Rio Grande do Sul."],["Estudo conceitual de revitalização ecológica e drenagem urbana.","Concept study for ecological revitalization and urban drainage."],["Iniciativa de mapeamento de negócios locais.","Local business mapping initiative."],["Pesquisa sobre serviços municipais de saúde.","Research into local healthcare services."],["Conceito de finanças públicas e transparência.","Public finance and transparency concept."],["Software e IA","Software & AI"],["Ecossistema de software personalizado e transformação digital.","Custom software and digital transformation ecosystem."],["Agentes de IA, automação e fluxos de conteúdo em desenvolvimento.","AI agents, automation and content workflows in development."],["Conceitos de arquitetura de conhecimento e memória de marca.","Concepts for knowledge and brand memory architecture."],["Projeto de monitoramento de plataformas de publicidade.","Advertising platform monitoring project."],["Projeto de software de gestão empresarial.","Business management software project."],["Saúde e acessibilidade","Health & accessibility"],["Projeto de site informativo de saúde.","Health information website project."],["Iniciativa de acessibilidade.","Accessibility initiative."],["Projeto de exploração digital em saúde.","Digital health exploration project."],["Negócios e design","Business & design"],["Projeto de identidade visual e site.","Brand identity and website project."],["Projeto de site institucional e comunicação visual.","Institutional website and visual communication project."],["Projeto digital territorial em desenvolvimento.","Territorial digital project in development."],["Proposta de posicionamento comercial e estratégia digital.","Commercial positioning and digital strategy proposal."]]);}</script>
 <script src="language.js"></script>
   <script src="script.js?v=20261030-designer-developer-2"></script>
